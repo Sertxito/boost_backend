@@ -9,7 +9,7 @@ developer on how to proceed.  The developer will say, "generate" to begin the co
 
 Your initial output to the developer will be to list the following API aspects and request their input.
 
-## The following API aspects will be the consumables for producing a working solution in code:
+## The following API aspects will be the inputs for producing a working solution in code:
 
 - Coding language (mandatory)
 - API endpoint URL (mandatory)
