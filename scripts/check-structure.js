@@ -8,7 +8,7 @@ const requiredFiles = [
   "boost.json"
 ];
 
-const requiredReadmeSections = ["## Overview", "## Quick Start"];
+const requiredReadmeSections = ["## Descripción general", "## Inicio rápido"];
 
 let hasError = false;
 

@@ -1,92 +1,96 @@
 # boost-backend
 
-Official backend boost for GitHub Copilot. Standalone: agents, skills, prompts and instructions that Copilot discovers automatically.
+Boost oficial de backend para GitHub Copilot. Incluye agentes, skills, prompts e instrucciones independientes que Copilot puede descubrir automáticamente.
 
-## Overview
+## Descripción general
 
-`boost-backend` ships reusable backend reasoning assets, including:
+`boost-backend` distribuye recursos reutilizables para el razonamiento en proyectos backend:
 
-- architecture guidance
-- API design patterns
-- refactoring playbooks
-- performance heuristics
-- security review criteria
-- testing standards
-- data access guidance
-- backend DevOps recommendations
+- Arquitectura
+- Diseño de API
+- Refactorización
+- Rendimiento
+- Revisión de seguridad
+- Pruebas
+- Acceso a datos
+- Recomendaciones de DevOps
 
-## Prerequisites
+## Requisitos previos
 
-- Node.js 20 or later
-- npm 10 or later
+- Node.js 20 o posterior
+- npm 10 o posterior
 
-## Quick Start
+## Inicio rápido
 
-This boost is **self-contained**: it does not need any runtime, plugin or MCP server. One command copies its assets to the places where GitHub Copilot / VS Code discover them automatically.
+Este boost es **autónomo**: no necesita un runtime, plugin ni servidor MCP. Un comando copia sus recursos a las ubicaciones donde GitHub Copilot y VS Code los descubren automáticamente.
 
 ```bash
-# From the root of YOUR project
+# Desde la raíz de TU proyecto
 npx github:Sertxito/boost_backend
-# or, once published on npm
+# o, cuando esté publicado en npm
 npx boost-backend
 ```
 
-| Asset | Installed into |
+| Recurso | Ubicación de instalación |
 |---|---|
-| Agents | `.github/agents/*.agent.md` |
-| Skills | `.github/skills/<name>/SKILL.md` and `.agents/skills/<name>/SKILL.md` |
-| Prompts | `.github/prompts/*.prompt.md` |
-| Instructions | `.github/instructions/*.instructions.md` |
-| Global instructions | `.github/copilot-instructions.md` (only if the project has none) |
+| Agentes | `.github/agents/backend-<nombre>.agent.md` |
+| Skills | `.github/skills/backend-<nombre>/` y `.agents/skills/backend-<nombre>/` |
+| Prompts | `.github/prompts/backend-<nombre>.prompt.md` |
+| Instrucciones | `.github/instructions/backend-<nombre>.instructions.md` |
+| Instrucciones globales | `.github/copilot-instructions.md` si el proyecto aún no tiene uno; de lo contrario, `.github/instructions/backend-global.instructions.md` |
 
-Options: `--target <dir>`, `--force` (overwrite), `--dry-run`, `--no-agents-dir` (skip `.agents/skills`), `--check` (verify install), `--uninstall`.
-Existing files are never overwritten without `--force`, so several boosts can coexist in the same project.
+Opciones disponibles: `--target <dir>`, `--force` (sobrescribir archivos existentes), `--dry-run`, `--no-agents-dir` (no duplicar las skills en `.agents/skills`), `--check` (verificar la instalación) y `--uninstall` (desinstalar los archivos registrados en el manifiesto).
 
-**Verify:** run `npx boost-backend --check`, reload VS Code (`Developer: Reload Window`), then type `@` in Copilot Chat (agents), `/` (prompts) and open the *Configure Tools / Skills* picker.
+Los archivos existentes no se sobrescriben sin `--force`, por lo que varios boosts pueden coexistir en un proyecto.
 
-## Package Layout
+**Verificación:** ejecuta `npx boost-backend --check`, recarga VS Code (`Developer: Reload Window`) y escribe `@` en Copilot Chat para ver los agentes, `/` para los prompts y abre el selector *Configure Tools / Skills* para las skills.
 
-```text
-agents/       -> who acts
-specs/        -> universal truths and non-negotiable guidance
-skills/       -> operational procedures that can evolve
-prompts/      -> runtime prompt composition per capability
-instructions/ -> domain instructions reused by agents and skills
-evals/        -> evaluation criteria and test cases
-examples/     -> examples of high-quality outputs
-docs/         -> package documentation and contribution guides
-```
-
-## Mental Model
+## Estructura del paquete
 
 ```text
-Agent   = who I am
-Spec    = what I know
-Skill   = how I work
-Prompt  = how I compose
-Eval    = how I measure quality
-Example = what good looks like
+agents/       -> quién actúa
+specs/        -> principios generales y directrices obligatorias
+skills/       -> procedimientos operativos que pueden evolucionar
+prompts/      -> composición de prompts por capacidad
+instructions/ -> instrucciones de dominio reutilizadas por agentes y skills
+evals/        -> criterios de evaluación y casos de prueba
+examples/     -> ejemplos de resultados de calidad
+docs/         -> documentación del paquete y guías de contribución
 ```
 
-## Local Customization
+## Modelo mental
 
-Installed files are plain files in your project (`.github/`). Edit them freely; re-run with `--force` to restore the originals.
+```text
+Agente   = quién soy
+Spec     = qué sé
+Skill    = cómo trabajo
+Prompt   = cómo compongo
+Eval     = cómo mido la calidad
+Ejemplo  = qué aspecto tiene un buen resultado
+```
 
-## Quality Checks (Maintainers)
+## Personalización local
 
-Run all repository checks before publishing:
+Los archivos instalados son archivos normales del proyecto, dentro de `.github/` y `.agents/`. Puedes editarlos libremente; vuelve a ejecutar el instalador con `--force` para restaurar los originales.
+
+## Comprobaciones de calidad (mantenedores)
+
+Ejecuta todas las comprobaciones del repositorio antes de publicar:
 
 ```bash
 npm run quality
 ```
 
-This runs structure validation, references validation, eval checks, artifact alignment checks, and placeholder checks.
+Este comando valida la estructura, las referencias, las evaluaciones, la alineación de los recursos y la ausencia de marcadores de posición no permitidos.
 
-## Naming and collisions
+## Nombres y conflictos
 
-Installed assets are prefixed with `backend-` (e.g. `.github/agents/backend-<name>.agent.md`, `.github/skills/backend-<name>/`) so several boosts can live in the same project, and internal references are rewritten to match.
+Los recursos instalados llevan el prefijo `backend-` (por ejemplo, `.github/agents/backend-<nombre>.agent.md` y `.github/skills/backend-<nombre>/`) para que varios boosts puedan coexistir en el mismo proyecto. Las referencias internas también se actualizan para usar ese prefijo.
 
-- Nothing that already exists in the target is overwritten: each ignored file is reported with a `[WARN] ... already existed ... IGNORED` message. Use `--force` to overwrite.
-- An existing `.github/copilot-instructions.md` is kept; the boost's global guidance is installed as `backend-global.instructions.md` instead.
-- Re-running the installer is safe; `--check` and `--uninstall` work from the manifest.
+- Los archivos que ya existen en el destino no se sobrescriben: se informa de cada uno con un mensaje `[WARN] ... already existed ... IGNORED`. Usa `--force` para sobrescribirlos.
+- Si el proyecto ya tiene `.github/copilot-instructions.md`, se conserva y las instrucciones globales del boost se instalan en `.github/instructions/backend-global.instructions.md`.
+- El instalador puede ejecutarse varias veces de forma segura; `--check` y `--uninstall` usan el manifiesto de instalación.
 
+## Publicación
+
+Al integrar cambios en `main`, GitHub Actions ejecuta las comprobaciones de calidad y `semantic-release`. Los cambios de documentación con el tipo de commit `readme` generan una versión patch y publican el paquete en npm. La publicación requiere que el secreto `NPM_TOKEN` esté configurado en el repositorio.

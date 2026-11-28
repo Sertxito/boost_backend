@@ -1,11 +1,11 @@
 ---
 name: drawio
-description: Generate draw.io diagrams as .drawio files and export to PNG/SVG/PDF with embedded XML
+description: Export existing draw.io diagrams to PNG images for embedding in Word documents
 ---
 
 # Draw.io Diagram Skill
 
-Generate draw.io diagrams as native `.drawio` files and export them to PNG images that can be embedded in Word documents.
+Export existing `.drawio` files to PNG images that can be embedded in Word documents.
 
 ## How to Create a Diagram
 
